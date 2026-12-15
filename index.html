@@ -4,14 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Feliz Navidad - Tarjeta Interactiva</title>
+
+  <!-- Metadatos para vista previa confiable en WhatsApp y redes -->
+  <meta name="description" content="Abre este sobre digital para ver mi tarjeta navideña y escuchar un mensaje especial para ti.">
+
+  <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tarjeta Navideña Digital">
+  <meta property="og:title" content="🎄 ¡Feliz Navidad! Tienes una tarjeta especial">
+  <meta property="og:description" content="Toca aquí para abrir tu sobre navideño y escuchar la melodía que preparé para ti.">
+  <meta property="og:url" content="https://tudominio.com/navidad/">
+  <meta property="og:image" content="https://tudominio.com/navidad/nacimiento-jesus.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:locale" content="es_MX">
+
+  <!-- Compatibilidad adicional (X / Twitter / Telegram) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="🎄 ¡Feliz Navidad! Tienes una tarjeta especial">
+  <meta name="twitter:description" content="Toca aquí para abrir tu sobre navideño y escuchar la melodía que preparé para ti.">
+  <meta name="twitter:image" content="https://tudominio.com/navidad/nacimiento-jesus.jpg">
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Great Vibes, Cormorant Garamond, Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <!-- Tone.js for gentle fallback Christmas chime if no audio is uploaded yet -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
   <style>
     :root {
@@ -53,7 +73,6 @@
       font-family: 'Cormorant Garamond', serif;
     }
 
-    /* Ambient Snow / Light Particles Canvas */
     #particles-canvas {
       position: fixed;
       inset: 0;
@@ -63,7 +82,6 @@
       z-index: 1;
     }
 
-    /* Main Stage & Camera Zoom Container */
     #stage {
       position: relative;
       z-index: 10;
@@ -82,7 +100,6 @@
       cursor: default;
     }
 
-    /* Envelope Wrapper */
     .envelope-wrapper {
       position: relative;
       width: min(92vw, 480px);
@@ -91,14 +108,12 @@
       transform-style: preserve-3d;
     }
 
-    /* When opened, envelope slides down and fades slightly as card expands into view */
     #stage.is-open .envelope-wrapper {
       transform: translateY(180px) scale(0.88);
       opacity: 0;
       pointer-events: none;
     }
 
-    /* Envelope Back */
     .envelope-back {
       position: absolute;
       inset: 0;
@@ -108,7 +123,6 @@
       z-index: 1;
     }
 
-    /* Gold inner lining visible when flap opens */
     .envelope-lining {
       position: absolute;
       inset: 6px;
@@ -118,7 +132,6 @@
       z-index: 2;
     }
 
-    /* Mini preview card tucked inside envelope before opening */
     .envelope-card-peek {
       position: absolute;
       left: 6%;
@@ -140,7 +153,6 @@
       transform: translateY(-55%);
     }
 
-    /* Envelope Front Pocket (Left, Right, Bottom triangles) */
     .envelope-pocket {
       position: absolute;
       inset: 0;
@@ -172,7 +184,6 @@
       box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.35);
     }
 
-    /* Gold trim lines on pocket */
     .pocket-trim {
       position: absolute;
       inset: 0;
@@ -180,7 +191,6 @@
       border-radius: 14px;
     }
 
-    /* Top Triangular Flap */
     .envelope-flap {
       position: absolute;
       top: 0;
@@ -208,7 +218,6 @@
       z-index: 1;
     }
 
-    /* Wax Seal Button in Center of Envelope */
     .wax-seal {
       position: absolute;
       top: 52%;
@@ -255,7 +264,6 @@
       }
     }
 
-    /* Call to action prompt below envelope */
     .tap-prompt {
       margin-top: 2.25rem;
       text-align: center;
@@ -268,7 +276,6 @@
       pointer-events: none;
     }
 
-    /* Revealed Full Christmas Card */
     #revealed-card-container {
       position: fixed;
       inset: 0;
@@ -312,7 +319,6 @@
       }
     }
 
-    /* Decorative Inner Gold Border */
     .card-inner-frame {
       border: 1.5px solid rgba(184, 142, 42, 0.55);
       border-radius: 14px;
@@ -326,7 +332,6 @@
       }
     }
 
-    /* Corner Ornaments */
     .corner-ornament {
       position: absolute;
       width: 26px;
@@ -339,7 +344,6 @@
     .corner-bl { bottom: 6px; left: 6px; transform: rotate(-90deg); }
     .corner-br { bottom: 6px; right: 6px; transform: rotate(180deg); }
 
-    /* Nativity Painting Frame */
     .nativity-frame {
       position: relative;
       margin: 1rem auto;
@@ -365,7 +369,6 @@
       transform: scale(1.04);
     }
 
-    /* Subtle gold glow vignette over image edges */
     .nativity-frame::after {
       content: '';
       position: absolute;
@@ -374,7 +377,6 @@
       pointer-events: none;
     }
 
-    /* Custom Scrollbar for Card & Drawer */
     .christmas-card::-webkit-scrollbar {
       width: 6px;
     }
@@ -383,7 +385,6 @@
       border-radius: 999px;
     }
 
-    /* Equalizer bars animation for audio player */
     .eq-bar {
       width: 3px;
       height: 12px;
@@ -401,28 +402,6 @@
       100% { height: 16px; }
     }
   </style>
-
-<!-- Metadatos para vista previa confiable en WhatsApp y redes -->
-<meta name="description" content="Abre este sobre digital para ver mi tarjeta navideña y escuchar un mensaje especial para ti.">
-
-<!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Tarjeta Navideña Digital">
-<meta property="og:title" content="🎄 ¡Feliz Navidad! Tienes una tarjeta especial">
-<meta property="og:description" content="Toca aquí para abrir tu sobre navideño y escuchar la melodía que preparé para ti.">
-<meta property="og:url" content="https://tudominio.com/navidad/">
-<meta property="og:image" content="https://tudominio.com/navidad/nacimiento-jesus.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="800">
-<meta property="og:locale" content="es_MX">
-
-<!-- Compatibilidad adicional (X / Twitter / Telegram) -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="🎄 ¡Feliz Navidad! Tienes una tarjeta especial">
-<meta name="twitter:description" content="Toca aquí para abrir tu sobre navideño y escuchar la melodía que preparé para ti.">
-<meta name="twitter:image" content="https://tudominio.com/navidad/nacimiento-jesus.jpg">
-  
 </head>
 <body>
 
@@ -432,27 +411,20 @@
   <!-- Main Interactive Stage (Closed Envelope) -->
   <main id="stage" role="button" tabindex="0" aria-label="Haz clic para abrir el sobre navideño">
     <div id="envelope" class="envelope-wrapper">
-      <!-- Envelope Back -->
       <div class="envelope-back"></div>
-      <!-- Golden Inner Lining -->
       <div class="envelope-lining"></div>
-      <!-- Mini Card Peek Inside -->
       <div class="envelope-card-peek">
         <span class="font-script text-2xl sm:text-3xl text-[#8c192f]">Feliz Navidad</span>
       </div>
-      <!-- Front Pocket -->
       <div class="envelope-pocket">
         <div class="pocket-left"></div>
         <div class="pocket-right"></div>
         <div class="pocket-bottom"></div>
         <div class="pocket-trim"></div>
       </div>
-      <!-- Top Folding Flap -->
       <div class="envelope-flap"></div>
-      <!-- Golden Wax Seal -->
       <div class="wax-seal" aria-hidden="true">
         <div class="wax-seal-inner">
-          <!-- Star of Bethlehem SVG -->
           <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 1L14.2 9.2L22 12L14.2 14.8L12 23L9.8 14.8L2 12L9.8 9.2L12 1Z" />
           </svg>
@@ -460,519 +432,5 @@
       </div>
     </div>
 
-    <!-- Prompt Text Below Envelope -->
     <div class="tap-prompt">
-      <p class="font-serif-elegant italic text-xl sm:text-2xl text-[#f3e09d] tracking-wide drop-shadow">
-        Tienes una postal navideña especial
-      </p>
-      <p class="mt-1.5 text-xs sm:text-sm uppercase tracking-[0.22em] text-[#e8dcc5]/80">
-        Toca en cualquier lugar para abrir el sobre
-      </p>
-    </div>
-  </main>
-
-  <!-- Revealed Inside Card View -->
-  <section id="revealed-card-container" aria-live="polite">
-    <article class="christmas-card">
-      <div class="card-inner-frame">
-        <!-- Gold Decorative Corners -->
-        <svg class="corner-ornament corner-tl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M2 14V4a2 2 0 012-2h10M2 8h6M8 2v6" />
-        </svg>
-        <svg class="corner-ornament corner-tr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M2 14V4a2 2 0 012-2h10M2 8h6M8 2v6" />
-        </svg>
-        <svg class="corner-ornament corner-bl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M2 14V4a2 2 0 012-2h10M2 8h6M8 2v6" />
-        </svg>
-        <svg class="corner-ornament corner-br" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M2 14V4a2 2 0 012-2h10M2 8h6M8 2v6" />
-        </svg>
-
-        <!-- Star Header -->
-        <div class="flex items-center justify-center gap-2 text-[#b88e2a] mb-1">
-          <span class="h-px w-10 bg-[#b88e2a]/50"></span>
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 1L14.2 9.2L22 12L14.2 14.8L12 23L9.8 14.8L2 12L9.8 9.2L12 1Z" />
-          </svg>
-          <span class="h-px w-10 bg-[#b88e2a]/50"></span>
-        </div>
-
-        <!-- Greeting Title -->
-        <h1 id="card-title-display" class="font-script text-4xl sm:text-5xl text-[#8c192f] leading-tight">
-          Feliz Navidad
-        </h1>
-
-        <!-- Center Nativity Painting Container -->
-        <div class="nativity-frame group">
-          <!--
-            NOTA PARA EL DUEÑO:
-            Si al publicar en tu hosting quieres dejar fija la imagen de nacimiento que subiste,
-            solo coloca "nacimiento-jesus.jpg" en la misma carpeta que este index.html,
-            o cárgala al instante desde el botón "Personalizar".
-          -->
-          <img id="nativity-image"
-               src="nacimiento-jesus.jpg"
-               alt="Adoración de los Pastores - Nacimiento de Jesús"
-               onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_%281622%29.jpg/960px-Gerard_van_Honthorst_-_Adoration_of_the_Shepherds_%281622%29.jpg';" />
-        </div>
-
-        <!-- Greeting Message -->
-        <p id="card-message-display" class="font-serif-elegant text-lg sm:text-xl text-[#4a1c14] font-semibold leading-relaxed mt-3 px-2">
-          Que la luz y la paz del Niño Jesús llenen tu hogar de amor, esperanza y bendiciones hoy y siempre.
-        </p>
-
-        <!-- Sender Signature -->
-        <p id="card-signature-display" class="font-serif-elegant italic text-base text-[#8c192f] mt-2">
-          Con mucho cariño
-        </p>
-
-        <!-- Audio Player & Controls Bar -->
-        <div class="mt-5 pt-4 border-t border-[#d4af37]/40 flex flex-wrap items-center justify-between gap-3">
-          <!-- Play / Pause Music Button -->
-          <button id="audio-toggle-btn"
-                  type="button"
-                  class="flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#6b1122] hover:bg-[#8c192f] text-[#fdf9f0] text-xs sm:text-sm font-medium shadow transition-all">
-            <span id="audio-icon-play" class="hidden">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </span>
-            <span id="audio-icon-pause">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-            </span>
-            <span id="audio-btn-label">Pausar música</span>
-            <!-- Equalizer Bars -->
-            <span id="eq-indicator" class="flex items-end gap-0.5 h-4 ml-1 is-playing" aria-hidden="true">
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-              <span class="eq-bar"></span>
-            </span>
-          </button>
-
-          <!-- Close Envelope Again Button -->
-          <button id="close-envelope-btn"
-                  type="button"
-                  class="px-3.5 py-2 rounded-full border border-[#b88e2a]/50 hover:bg-[#b88e2a]/10 text-[#6b1122] text-xs sm:text-sm font-medium transition-all">
-            Cerrar sobre
-          </button>
-        </div>
-
-        <!-- Subtle indicator of active audio source -->
-        <p id="audio-status-text" class="mt-2 text-[11px] text-[#7a5842]">
-          Melodía navideña suave activa • Sube tu propio MP3/WAV en "Personalizar"
-        </p>
-      </div>
-    </article>
-  </section>
-
-  <!-- Hidden Native HTML5 Audio Element (Ready for user's MP3/WAV) -->
-  <!--
-    NOTA PARA EL DUEÑO:
-    Si colocas un archivo llamado "navidad.mp3" junto a este HTML, se cargará automáticamente.
-    También puedes subirlo desde la interfaz web con el botón "Personalizar".
-  -->
-  <audio id="bg-audio" preload="auto" loop>
-    <source src="audio.mp3" type="audio/mpeg">
-  </audio>
-
-  <!-- Collapsible Customization Drawer / Modal for Owner -->
-  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="bg-[#fdf9f0] text-[#3a1a12] w-full max-w-md rounded-2xl border-2 border-[#d4af37] shadow-2xl overflow-hidden">
-      <!-- Modal Header -->
-      <div class="bg-[#590c1a] text-[#fdf9f0] px-5 py-4 flex items-center justify-between border-b border-[#d4af37]/40">
-        <div>
-          <h2 class="font-serif-elegant text-xl font-bold text-[#f3e09d]">Personalizar Tarjeta</h2>
-          <p class="text-xs text-[#e8dcc5]/80">Carga tu audio, imagen o edita la dedicatoria</p>
-        </div>
-        <button id="close-settings-btn" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-[#f3e09d]">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Modal Body -->
-      <div class="p-5 space-y-4 max-h-[75vh] overflow-y-auto text-sm">
-        <!-- Upload Audio -->
-        <div class="p-3.5 rounded-xl bg-[#f5eedc] border border-[#d4af37]/50">
-          <label class="block font-semibold text-[#6b1122] mb-1">
-            1. Subir archivo de Audio (MP3, WAV, OGG)
-          </label>
-          <p class="text-xs text-[#6d4c3d] mb-2.5">
-            Se reproducirá automáticamente al abrir el sobre.
-          </p>
-          <input id="audio-file-input"
-                 type="file"
-                 accept="audio/*"
-                 class="block w-full text-xs text-[#3a1a12] file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#6b1122] file:text-white hover:file:bg-[#8c192f] cursor-pointer" />
-          <p id="uploaded-audio-name" class="mt-1.5 text-xs font-medium text-emerald-800 hidden"></p>
-        </div>
-
-        <!-- Upload Nativity Image -->
-        <div class="p-3.5 rounded-xl bg-[#f5eedc] border border-[#d4af37]/50">
-          <label class="block font-semibold text-[#6b1122] mb-1">
-            2. Cambiar Imagen Central (Nacimiento)
-          </label>
-          <p class="text-xs text-[#6d4c3d] mb-2.5">
-            Ya tiene cargada la pintura del Nacimiento. Si deseas reemplazarla, elige otra imagen:
-          </p>
-          <input id="image-file-input"
-                 type="file"
-                 accept="image/*"
-                 class="block w-full text-xs text-[#3a1a12] file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#9e7b18] file:text-white hover:file:bg-[#b88e2a] cursor-pointer" />
-        </div>
-
-        <!-- Greeting Title -->
-        <div>
-          <label for="input-title" class="block font-semibold text-[#6b1122] mb-1">Título Principal</label>
-          <input id="input-title"
-                 type="text"
-                 value="Feliz Navidad"
-                 class="w-full px-3 py-2 rounded-lg border border-[#d4af37]/60 bg-white focus:outline-none focus:ring-2 focus:ring-[#8c192f]" />
-        </div>
-
-        <!-- Greeting Message -->
-        <div>
-          <label for="input-message" class="block font-semibold text-[#6b1122] mb-1">Mensaje Navideño</label>
-          <textarea id="input-message"
-                    rows="3"
-                    class="w-full px-3 py-2 rounded-lg border border-[#d4af37]/60 bg-white focus:outline-none focus:ring-2 focus:ring-[#8c192f]">Que la luz y la paz del Niño Jesús llenen tu hogar de amor, esperanza y bendiciones hoy y siempre.</textarea>
-        </div>
-
-        <!-- Signature -->
-        <div>
-          <label for="input-signature" class="block font-semibold text-[#6b1122] mb-1">Firma / Remitente</label>
-          <input id="input-signature"
-                 type="text"
-                 value="Con mucho cariño"
-                 class="w-full px-3 py-2 rounded-lg border border-[#d4af37]/60 bg-white focus:outline-none focus:ring-2 focus:ring-[#8c192f]" />
-        </div>
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="px-5 py-3.5 bg-[#f5eedc] border-t border-[#d4af37]/40 flex justify-end gap-2">
-        <button id="save-settings-btn"
-                type="button"
-                class="px-5 py-2 rounded-full bg-[#6b1122] hover:bg-[#8c192f] text-white text-sm font-medium shadow transition-all">
-          Aplicar y Listo
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    /**
-     * 1. AMBIENT SNOW & GOLDEN SPARKLES PARTICLE SYSTEM
-     */
-    (function initParticles() {
-      const canvas = document.getElementById('particles-canvas');
-      const ctx = canvas.getContext('2d');
-      let width, height, particles;
-
-      function resize() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      }
-
-      function createParticles() {
-        const count = Math.min(75, Math.floor((width * height) / 14000));
-        particles = Array.from({ length: count }, () => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: Math.random() * 2.4 + 0.8,
-          speedY: Math.random() * 0.65 + 0.2,
-          speedX: (Math.random() - 0.5) * 0.35,
-          alpha: Math.random() * 0.65 + 0.25,
-          isGold: Math.random() > 0.45
-        }));
-      }
-
-      function animate() {
-        ctx.clearRect(0, 0, width, height);
-        for (const p of particles) {
-          p.y += p.speedY;
-          p.x += p.speedX;
-          if (p.y > height + 5) {
-            p.y = -5;
-            p.x = Math.random() * width;
-          }
-          if (p.x > width + 5) p.x = -5;
-          if (p.x < -5) p.x = width + 5;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.isGold
-            ? `rgba(243, 224, 157, ${p.alpha})`
-            : `rgba(255, 250, 240, ${p.alpha * 0.7})`;
-          ctx.fill();
-        }
-        requestAnimationFrame(animate);
-      }
-
-      window.addEventListener('resize', () => {
-        resize();
-        createParticles();
-      });
-
-      resize();
-      createParticles();
-      animate();
-    })();
-
-    /**
-     * 2. AUDIO CONTROLLER (Supports Uploaded MP3/WAV + Gentle Tone.js Fallback)
-     */
-    const bgAudio = document.getElementById('bg-audio');
-    const audioToggleBtn = document.getElementById('audio-toggle-btn');
-    const audioIconPlay = document.getElementById('audio-icon-play');
-    const audioIconPause = document.getElementById('audio-icon-pause');
-    const audioBtnLabel = document.getElementById('audio-btn-label');
-    const eqIndicator = document.getElementById('eq-indicator');
-    const audioStatusText = document.getElementById('audio-status-text');
-
-    let hasCustomOrLocalAudio = false;
-    let isPlaying = false;
-    let fallbackLoop = null;
-    let fallbackSynth = null;
-
-    // Detect if local "navidad.mp3" actually loaded successfully
-    bgAudio.addEventListener('canplaythrough', () => {
-      hasCustomOrLocalAudio = true;
-    });
-
-    function updateAudioUI(playing) {
-      isPlaying = playing;
-      if (playing) {
-        audioIconPlay.classList.add('hidden');
-        audioIconPause.classList.remove('hidden');
-        audioBtnLabel.textContent = 'Pausar música';
-        eqIndicator.classList.add('is-playing');
-      } else {
-        audioIconPlay.classList.remove('hidden');
-        audioIconPause.classList.add('hidden');
-        audioBtnLabel.textContent = 'Reproducir música';
-        eqIndicator.classList.remove('is-playing');
-      }
-    }
-
-    // Gentle music-box carol melody ("Noche de Paz" motif) via Tone.js when no audio file is uploaded yet
-    async function startFallbackMusicBox() {
-      try {
-        await Tone.start();
-        if (!fallbackSynth) {
-          fallbackSynth = new Tone.PolySynth(Tone.Synth, {
-            oscillator: { type: 'sine' },
-            envelope: { attack: 0.04, decay: 0.8, sustain: 0.15, release: 1.8 }
-          }).toDestination();
-          fallbackSynth.volume.value = -12;
-        }
-
-        // Silent Night (Noche de Paz) gentle notes
-        const melody = [
-          { note: 'G4', dur: '4n.', time: 0 },
-          { note: 'A4', dur: '8n', time: 0.75 },
-          { note: 'G4', dur: '4n', time: 1.0 },
-          { note: 'E4', dur: '2n.', time: 1.5 },
-
-          { note: 'G4', dur: '4n.', time: 3.0 },
-          { note: 'A4', dur: '8n', time: 3.75 },
-          { note: 'G4', dur: '4n', time: 4.0 },
-          { note: 'E4', dur: '2n.', time: 4.5 },
-
-          { note: 'D5', dur: '2n', time: 6.0 },
-          { note: 'D5', dur: '4n', time: 7.0 },
-          { note: 'B4', dur: '2n.', time: 7.5 },
-
-          { note: 'C5', dur: '2n', time: 9.0 },
-          { note: 'C5', dur: '4n', time: 10.0 },
-          { note: 'G4', dur: '2n.', time: 10.5 }
-        ];
-
-        if (fallbackLoop) {
-          fallbackLoop.dispose();
-        }
-
-        let step = 0;
-        fallbackLoop = new Tone.Loop((time) => {
-          const item = melody[step % melody.length];
-          fallbackSynth.triggerAttackRelease(item.note, item.dur, time);
-          step++;
-        }, '2n').start(0);
-
-        Tone.Transport.start();
-        updateAudioUI(true);
-      } catch (err) {
-        console.warn('Audio playback waiting for interaction:', err);
-      }
-    }
-
-    function stopFallbackMusicBox() {
-      if (typeof Tone !== 'undefined' && Tone.Transport.state === 'started') {
-        Tone.Transport.pause();
-      }
-      updateAudioUI(false);
-    }
-
-    async function playCardAudio() {
-      if (hasCustomOrLocalAudio && bgAudio.src) {
-        try {
-          await bgAudio.play();
-          updateAudioUI(true);
-          return;
-        } catch (e) {
-          console.warn('HTML5 Audio play fallback:', e);
-        }
-      }
-      // If user hasn't uploaded their MP3 yet, play gentle music-box carol
-      await startFallbackMusicBox();
-    }
-
-    function pauseCardAudio() {
-      if (hasCustomOrLocalAudio && !bgAudio.paused) {
-        bgAudio.pause();
-      }
-      stopFallbackMusicBox();
-      updateAudioUI(false);
-    }
-
-    audioToggleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (isPlaying) {
-        pauseCardAudio();
-      } else {
-        playCardAudio();
-      }
-    });
-
-    /**
-     * 3. ENVELOPE OPENING & ZOOM TRANSITION LOGIC
-     */
-    const stage = document.getElementById('stage');
-    const envelope = document.getElementById('envelope');
-    const revealedContainer = document.getElementById('revealed-card-container');
-    const closeEnvelopeBtn = document.getElementById('close-envelope-btn');
-    let isOpened = false;
-
-    function openEnvelopeExperience() {
-      if (isOpened) return;
-      isOpened = true;
-
-      // Step 1: Lift the 3D flap & peek inner card
-      envelope.classList.add('opening');
-
-      // Step 2: Start audio immediately on user gesture
-      playCardAudio();
-
-      // Step 3: Zoom smoothly into the revealed card inside
-      setTimeout(() => {
-        stage.classList.add('is-open');
-        revealedContainer.classList.add('visible');
-      }, 420);
-    }
-
-    function closeEnvelopeExperience() {
-      isOpened = false;
-      revealedContainer.classList.remove('visible');
-      stage.classList.remove('is-open');
-      pauseCardAudio();
-
-      setTimeout(() => {
-        envelope.classList.remove('opening');
-      }, 450);
-    }
-
-    // Open when clicking anywhere on the main stage or pressing Enter/Space
-    stage.addEventListener('click', openEnvelopeExperience);
-    stage.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openEnvelopeExperience();
-      }
-    });
-
-    closeEnvelopeBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      closeEnvelopeExperience();
-    });
-
-    /**
-     * 4. OWNER CUSTOMIZATION DRAWER (Upload Audio, Image & Edit Text)
-     */
-    const openSettingsBtn = document.getElementById('open-settings-btn');
-    const closeSettingsBtn = document.getElementById('close-settings-btn');
-    const saveSettingsBtn = document.getElementById('save-settings-btn');
-    const settingsModal = document.getElementById('settings-modal');
-
-    const audioFileInput = document.getElementById('audio-file-input');
-    const uploadedAudioName = document.getElementById('uploaded-audio-name');
-    const imageFileInput = document.getElementById('image-file-input');
-    const nativityImage = document.getElementById('nativity-image');
-
-    const inputTitle = document.getElementById('input-title');
-    const inputMessage = document.getElementById('input-message');
-    const inputSignature = document.getElementById('input-signature');
-
-    const cardTitleDisplay = document.getElementById('card-title-display');
-    const cardMessageDisplay = document.getElementById('card-message-display');
-    const cardSignatureDisplay = document.getElementById('card-signature-display');
-
-    openSettingsBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      settingsModal.classList.remove('hidden');
-      settingsModal.classList.add('flex');
-    });
-
-    function closeModal() {
-      settingsModal.classList.add('hidden');
-      settingsModal.classList.remove('flex');
-    }
-
-    closeSettingsBtn.addEventListener('click', closeModal);
-    settingsModal.addEventListener('click', (e) => {
-      if (e.target === settingsModal) closeModal();
-    });
-
-    // Handle Audio Upload (MP3, WAV, OGG, M4A)
-    audioFileInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-
-      // Stop fallback synthesizer if running
-      stopFallbackMusicBox();
-
-      const objectUrl = URL.createObjectURL(file);
-      bgAudio.src = objectUrl;
-      bgAudio.load();
-      hasCustomOrLocalAudio = true;
-
-      uploadedAudioName.textContent = `Audio listo: ${file.name}`;
-      uploadedAudioName.classList.remove('hidden');
-      audioStatusText.textContent = `Reproduciendo: ${file.name}`;
-
-      if (isOpened) {
-        playCardAudio();
-      }
-    });
-
-    // Handle Nativity Image Replacement
-    imageFileInput.addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        nativityImage.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // Apply Text Edits
-    saveSettingsBtn.addEventListener('click', () => {
-      cardTitleDisplay.textContent = inputTitle.value.trim() || 'Feliz Navidad';
-      cardMessageDisplay.textContent = inputMessage.value.trim();
-      cardSignatureDisplay.textContent = inputSignature.value.trim();
-      closeModal();
-    });
-  </script>
-</body>
-</html>
+      <p class="font-serif-elegant italic text-xl sm:text-2xl text-[#f3e
